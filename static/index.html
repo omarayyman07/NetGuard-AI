@@ -1,0 +1,2019 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NetGuard AI</title>
+
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #080d17;
+            color: #e5e7eb;
+        }
+
+        .container {
+            width: 94%;
+            max-width: 1600px;
+            margin: auto;
+            padding: 28px 0 50px;
+        }
+
+        /* ================= HEADER ================= */
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .shield {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 0 25px rgba(37, 99, 235, .25);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            margin-top: 4px;
+            font-size: 13px;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #111827;
+            border: 1px solid #1f2937;
+            padding: 10px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 10px #22c55e;
+        }
+
+        /* ================= KPI CARDS ================= */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .card {
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 14px;
+            padding: 20px;
+            transition: .2s;
+        }
+
+        .card:hover {
+            border-color: #334155;
+            transform: translateY(-2px);
+        }
+
+        .card-title {
+            color: #94a3b8;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: .5px;
+            margin-bottom: 10px;
+        }
+
+        .card-value {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .card-sub {
+            color: #64748b;
+            font-size: 11px;
+            margin-top: 7px;
+        }
+
+        .danger {
+            color: #ef4444;
+        }
+
+        .warning {
+            color: #f59e0b;
+        }
+
+        .safe {
+            color: #22c55e;
+        }
+
+        .blue {
+            color: #60a5fa;
+        }
+
+        /* ================= PANELS ================= */
+
+        .panel {
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+
+        .panel h2 {
+            margin-top: 0;
+            font-size: 17px;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .panel-header span {
+            color: #64748b;
+            font-size: 11px;
+        }
+
+        /* ================= METRICS ================= */
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .metric {
+            background: #0b1120;
+            border: 1px solid #1f2937;
+            border-radius: 10px;
+            padding: 14px;
+        }
+
+        .metric-label {
+            color: #64748b;
+            font-size: 11px;
+            margin-bottom: 7px;
+        }
+
+        .metric-value {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* ================= LIVE STREAM ================= */
+
+        .live-panel {
+            border-color: #164e63;
+        }
+
+        .live-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .live-header h2 {
+            margin: 0;
+        }
+
+        .live-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #22c55e;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .event-feed {
+            max-height: 280px;
+            overflow-y: auto;
+        }
+
+        .live-event {
+            display: grid;
+            grid-template-columns: 110px 100px 1fr 110px 110px;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 10px;
+            border-bottom: 1px solid #1f2937;
+            font-size: 12px;
+        }
+
+        .event-time {
+            color: #64748b;
+        }
+
+        .event-score {
+            color: #cbd5e1;
+        }
+
+        .event-normal {
+            color: #22c55e;
+            font-weight: bold;
+        }
+
+        .event-anomaly {
+            color: #ef4444;
+            font-weight: bold;
+        }
+
+        /* ================= BADGES ================= */
+
+        .badge {
+            padding: 5px 9px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .badge-high {
+            background: #451a1a;
+            color: #f87171;
+        }
+
+        .badge-medium {
+            background: #422006;
+            color: #fbbf24;
+        }
+
+        .badge-low {
+            background: #064e3b;
+            color: #34d399;
+        }
+
+        /* ================= CHARTS ================= */
+
+        .grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 18px;
+        }
+
+        #trafficChart {
+            width: 100%;
+            height: 400px;
+        }
+
+        #riskChart {
+            width: 100%;
+            height: 400px;
+        }
+
+        #metricsChart {
+            width: 100%;
+            height: 350px;
+        }
+
+        /* ================= ANALYSIS ================= */
+
+        .analysis-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .analysis-item {
+            background: #0b1120;
+            border: 1px solid #1f2937;
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+        .analysis-label {
+            color: #94a3b8;
+            font-size: 11px;
+            margin-bottom: 7px;
+        }
+
+        .analysis-value {
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        /* ================= ALERT ================= */
+
+        #alertContainer {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 350px;
+            z-index: 9999;
+        }
+
+        .alert {
+            background: #1f1111;
+            border: 1px solid #ef4444;
+            border-left: 5px solid #ef4444;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,.45);
+            animation: slideIn .25s ease;
+        }
+
+        .alert-title {
+            color: #f87171;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .alert-text {
+            color: #cbd5e1;
+            font-size: 12px;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* ================= TABLE ================= */
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #1f2937;
+            font-size: 12px;
+        }
+
+        th {
+            color: #94a3b8;
+            font-size: 11px;
+        }
+
+        tr:hover {
+            background: #0b1120;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            text-align: center;
+            color: #475569;
+            margin-top: 25px;
+            font-size: 12px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 1100px) {
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .metrics {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .analysis-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 650px) {
+
+            .container {
+                width: 96%;
+            }
+
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .cards,
+            .metrics,
+            .analysis-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .live-event {
+                grid-template-columns: 1fr 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div id="alertContainer"></div>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="brand">
+
+            <div class="shield">
+                🛡️
+            </div>
+
+            <div>
+
+                <h1>NetGuard AI</h1>
+
+                <div class="subtitle">
+                    Intelligent Network Anomaly Detection & Monitoring Platform
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="status">
+
+            <span class="dot"></span>
+
+            LIVE • Detection Engine Online
+
+        </div>
+
+    </header>
+
+
+    <!-- KPI CARDS -->
+
+    <div class="cards">
+
+        <div class="card">
+
+            <div class="card-title">
+                TRAFFIC ANALYZED
+            </div>
+
+            <div class="card-value blue" id="totalTraffic">
+                --
+            </div>
+
+            <div class="card-sub">
+                Total monitored traffic windows
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-title">
+                ANOMALIES DETECTED
+            </div>
+
+            <div class="card-value danger" id="anomalies">
+                --
+            </div>
+
+            <div class="card-sub">
+                Suspicious traffic events
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-title">
+                ANOMALY RATE
+            </div>
+
+            <div class="card-value warning" id="anomalyRate">
+                --
+            </div>
+
+            <div class="card-sub">
+                Percentage of analyzed traffic
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-title">
+                HIGH-RISK EVENTS
+            </div>
+
+            <div class="card-value danger" id="highRisk">
+                --
+            </div>
+
+            <div class="card-sub">
+                Critical security events
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- NETWORK METRICS -->
+
+    <div class="metrics">
+
+        <div class="metric">
+            <div class="metric-label">
+                PACKETS
+            </div>
+
+            <div class="metric-value" id="packetsMetric">
+                --
+            </div>
+        </div>
+
+
+        <div class="metric">
+            <div class="metric-label">
+                SOURCE BYTES
+            </div>
+
+            <div class="metric-value" id="srcBytesMetric">
+                --
+            </div>
+        </div>
+
+
+        <div class="metric">
+            <div class="metric-label">
+                DESTINATION BYTES
+            </div>
+
+            <div class="metric-value" id="dstBytesMetric">
+                --
+            </div>
+        </div>
+
+
+        <div class="metric">
+            <div class="metric-label">
+                FAILED CONNECTIONS
+            </div>
+
+            <div class="metric-value danger" id="failedMetric">
+                --
+            </div>
+        </div>
+
+
+        <div class="metric">
+            <div class="metric-label">
+                AVG DURATION
+            </div>
+
+            <div class="metric-value" id="durationMetric">
+                --
+            </div>
+        </div>
+
+
+        <div class="metric">
+            <div class="metric-label">
+                LAST UPDATE
+            </div>
+
+            <div class="metric-value safe" id="lastUpdate">
+                --
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- LIVE TRAFFIC -->
+
+    <div class="panel live-panel">
+
+        <div class="live-header">
+
+            <h2>
+                Live Traffic Stream
+            </h2>
+
+            <div class="live-label">
+
+                <span class="dot"></span>
+
+                LIVE MONITORING
+
+            </div>
+
+        </div>
+
+        <div class="event-feed" id="liveFeed">
+
+            Waiting for live traffic...
+
+        </div>
+
+    </div>
+
+
+    <!-- AI ANALYSIS -->
+
+    <div class="panel">
+
+        <div class="panel-header">
+
+            <h2>
+                AI Security Analysis
+            </h2>
+
+            <span>
+                Continuous anomaly evaluation
+            </span>
+
+        </div>
+
+        <div id="analysisSummary">
+            Loading security analysis...
+        </div>
+
+    </div>
+
+
+    <!-- MAIN CHARTS -->
+
+    <div class="grid">
+
+        <div class="panel">
+
+            <div class="panel-header">
+
+                <h2>
+                    Anomaly Score Over Time
+                </h2>
+
+                <span>
+                    Live updates
+                </span>
+
+            </div>
+
+            <div id="trafficChart"></div>
+
+        </div>
+
+
+        <div class="panel">
+
+            <div class="panel-header">
+
+                <h2>
+                    Risk Distribution
+                </h2>
+
+                <span>
+                    Current traffic
+                </span>
+
+            </div>
+
+            <div id="riskChart"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- NETWORK METRICS CHART -->
+
+    <div class="panel">
+
+        <div class="panel-header">
+
+            <h2>
+                Network Activity
+            </h2>
+
+            <span>
+                Packets & bytes
+            </span>
+
+        </div>
+
+        <div id="metricsChart"></div>
+
+    </div>
+
+
+    <!-- SECURITY EVENTS -->
+
+    <div class="panel">
+
+        <div class="panel-header">
+
+            <h2>
+                Detected Security Events
+            </h2>
+
+            <span>
+                Highest priority events
+            </span>
+
+        </div>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                <tr>
+
+                    <th>Time</th>
+
+                    <th>Duration</th>
+
+                    <th>Packets</th>
+
+                    <th>Source Bytes</th>
+
+                    <th>Destination Bytes</th>
+
+                    <th>Failed Connections</th>
+
+                    <th>Anomaly Score</th>
+
+                    <th>Risk</th>
+
+                </tr>
+
+                </thead>
+
+                <tbody id="alertsTable"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <footer>
+
+        NetGuard AI • Network Anomaly Detection & Monitoring Platform
+
+    </footer>
+
+</div>
+
+
+<script>
+
+/* ============================================================
+   GLOBAL STATE
+============================================================ */
+
+let initialTraffic = [];
+
+let liveEvents = [];
+
+let liveTrafficCount = 0;
+
+let liveAnomalyCount = 0;
+
+let liveNormalCount = 0;
+
+let highRiskCount = 0;
+
+let lastAlertEvent = null;
+
+
+/* ============================================================
+   HELPERS
+============================================================ */
+
+function number(value) {
+
+    const n = Number(value);
+
+    return Number.isFinite(n) ? n : 0;
+
+}
+
+
+function formatNumber(value) {
+
+    return number(value).toLocaleString();
+
+}
+
+
+function allEvents() {
+
+    return initialTraffic.concat(liveEvents);
+
+}
+
+
+/* ============================================================
+   LOAD DASHBOARD
+============================================================ */
+
+async function loadDashboard() {
+
+    try {
+
+        const summaryResponse =
+            await fetch("/api/summary");
+
+        const summary =
+            await summaryResponse.json();
+
+
+        const trafficResponse =
+            await fetch("/api/traffic");
+
+        initialTraffic =
+            await trafficResponse.json();
+
+
+        liveTrafficCount =
+            number(summary.total_traffic);
+
+        liveAnomalyCount =
+            number(summary.anomalies);
+
+        liveNormalCount =
+            number(summary.normal_traffic);
+
+
+        updateKPIs();
+
+        updateMetrics();
+
+        drawTrafficChart();
+
+        drawRiskChart();
+
+        drawMetricsChart();
+
+        updateAnalysis();
+
+
+        const anomalyResponse =
+            await fetch("/api/anomalies");
+
+        const anomalies =
+            await anomalyResponse.json();
+
+        renderSecurityEvents(anomalies);
+
+
+        document.getElementById("lastUpdate")
+            .textContent =
+            new Date().toLocaleTimeString();
+
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Dashboard error:",
+            error
+        );
+
+    }
+
+}
+
+
+/* ============================================================
+   KPI UPDATE
+============================================================ */
+
+function updateKPIs() {
+
+    const total =
+        liveTrafficCount;
+
+    const anomalies =
+        liveAnomalyCount;
+
+    const rate =
+        total > 0
+            ? ((anomalies / total) * 100).toFixed(2)
+            : "0.00";
+
+
+    document.getElementById(
+        "totalTraffic"
+    ).textContent =
+        formatNumber(total);
+
+
+    document.getElementById(
+        "anomalies"
+    ).textContent =
+        formatNumber(anomalies);
+
+
+    document.getElementById(
+        "anomalyRate"
+    ).textContent =
+        rate + "%";
+
+
+    const events =
+        allEvents();
+
+    highRiskCount =
+        events.filter(
+            x => x.risk === "HIGH"
+        ).length;
+
+
+    document.getElementById(
+        "highRisk"
+    ).textContent =
+        formatNumber(highRiskCount);
+
+}
+
+
+/* ============================================================
+   NETWORK METRICS
+============================================================ */
+
+function updateMetrics() {
+
+    const events =
+        allEvents();
+
+
+    if (!events.length)
+        return;
+
+
+    const packets =
+        events.reduce(
+            (sum, x) =>
+                sum + number(x.packet_count),
+            0
+        );
+
+
+    const srcBytes =
+        events.reduce(
+            (sum, x) =>
+                sum + number(x.src_bytes),
+            0
+        );
+
+
+    const dstBytes =
+        events.reduce(
+            (sum, x) =>
+                sum + number(x.dst_bytes),
+            0
+        );
+
+
+    const failed =
+        events.reduce(
+            (sum, x) =>
+                sum + number(x.failed_connections),
+            0
+        );
+
+
+    const duration =
+        events.reduce(
+            (sum, x) =>
+                sum + number(x.duration),
+            0
+        );
+
+
+    const avgDuration =
+        duration / events.length;
+
+
+    document.getElementById(
+        "packetsMetric"
+    ).textContent =
+        formatNumber(packets);
+
+
+    document.getElementById(
+        "srcBytesMetric"
+    ).textContent =
+        formatNumber(srcBytes);
+
+
+    document.getElementById(
+        "dstBytesMetric"
+    ).textContent =
+        formatNumber(dstBytes);
+
+
+    document.getElementById(
+        "failedMetric"
+    ).textContent =
+        formatNumber(failed);
+
+
+    document.getElementById(
+        "durationMetric"
+    ).textContent =
+        avgDuration.toFixed(3) + " s";
+
+}
+
+
+/* ============================================================
+   ANOMALY GRAPH
+============================================================ */
+
+function drawTrafficChart() {
+
+    const events =
+        allEvents();
+
+
+    const x = [];
+
+    const y = [];
+
+
+    events.forEach(
+        (event, index) => {
+
+            x.push(index);
+
+            y.push(
+                number(event.anomaly_score)
+            );
+
+        }
+    );
+
+
+    const anomalyX = [];
+
+    const anomalyY = [];
+
+
+    events.forEach(
+        (event, index) => {
+
+            if (
+                event.status === "ANOMALY"
+            ) {
+
+                anomalyX.push(index);
+
+                anomalyY.push(
+                    number(event.anomaly_score)
+                );
+
+            }
+
+        }
+    );
+
+
+    Plotly.react(
+
+        "trafficChart",
+
+        [
+
+            {
+                x: x,
+                y: y,
+                type: "scatter",
+                mode: "lines",
+                name: "Anomaly Score",
+                line: {
+                    width: 2
+                }
+            },
+
+            {
+                x: anomalyX,
+                y: anomalyY,
+                type: "scatter",
+                mode: "markers",
+                name: "Anomalies",
+                marker: {
+                    size: 8,
+                    symbol: "circle"
+                }
+            }
+
+        ],
+
+        {
+
+            paper_bgcolor: "#111827",
+
+            plot_bgcolor: "#111827",
+
+            font: {
+                color: "#e5e7eb"
+            },
+
+            xaxis: {
+                title: "Traffic Samples",
+                gridcolor: "#1f2937"
+            },
+
+            yaxis: {
+                title: "Anomaly Score",
+                gridcolor: "#1f2937"
+            },
+
+            margin: {
+                t: 20,
+                r: 20,
+                b: 50,
+                l: 60
+            },
+
+            legend: {
+                orientation: "h"
+            }
+
+        },
+
+        {
+            responsive: true,
+            displayModeBar: false
+        }
+
+    );
+
+}
+
+
+/* ============================================================
+   RISK CHART
+============================================================ */
+
+function drawRiskChart() {
+
+    const events =
+        allEvents();
+
+
+    const low =
+        events.filter(
+            x => x.risk === "LOW"
+        ).length;
+
+
+    const medium =
+        events.filter(
+            x => x.risk === "MEDIUM"
+        ).length;
+
+
+    const high =
+        events.filter(
+            x => x.risk === "HIGH"
+        ).length;
+
+
+    Plotly.react(
+
+        "riskChart",
+
+        [
+
+            {
+
+                values: [
+                    low,
+                    medium,
+                    high
+                ],
+
+                labels: [
+                    "Low",
+                    "Medium",
+                    "High"
+                ],
+
+                type: "pie",
+
+                hole: .58
+
+            }
+
+        ],
+
+        {
+
+            paper_bgcolor: "#111827",
+
+            font: {
+                color: "#e5e7eb"
+            },
+
+            margin: {
+                t: 20,
+                r: 20,
+                b: 20,
+                l: 20
+            },
+
+            showlegend: true
+
+        },
+
+        {
+            responsive: true,
+            displayModeBar: false
+        }
+
+    );
+
+}
+
+
+/* ============================================================
+   NETWORK ACTIVITY CHART
+============================================================ */
+
+function drawMetricsChart() {
+
+    const events =
+        allEvents().slice(-100);
+
+
+    const x = [];
+
+    const packets = [];
+
+    const srcBytes = [];
+
+    const dstBytes = [];
+
+
+    events.forEach(
+        (event, index) => {
+
+            x.push(index);
+
+            packets.push(
+                number(event.packet_count)
+            );
+
+            srcBytes.push(
+                number(event.src_bytes)
+            );
+
+            dstBytes.push(
+                number(event.dst_bytes)
+            );
+
+        }
+    );
+
+
+    Plotly.react(
+
+        "metricsChart",
+
+        [
+
+            {
+                x: x,
+                y: packets,
+                type: "scatter",
+                mode: "lines",
+                name: "Packets"
+            },
+
+            {
+                x: x,
+                y: srcBytes,
+                type: "scatter",
+                mode: "lines",
+                name: "Source Bytes"
+            },
+
+            {
+                x: x,
+                y: dstBytes,
+                type: "scatter",
+                mode: "lines",
+                name: "Destination Bytes"
+            }
+
+        ],
+
+        {
+
+            paper_bgcolor: "#111827",
+
+            plot_bgcolor: "#111827",
+
+            font: {
+                color: "#e5e7eb"
+            },
+
+            xaxis: {
+                title: "Recent Traffic Windows",
+                gridcolor: "#1f2937"
+            },
+
+            yaxis: {
+                title: "Network Activity",
+                gridcolor: "#1f2937"
+            },
+
+            margin: {
+                t: 20,
+                r: 20,
+                b: 50,
+                l: 60
+            },
+
+            legend: {
+                orientation: "h"
+            }
+
+        },
+
+        {
+            responsive: true,
+            displayModeBar: false
+        }
+
+    );
+
+}
+
+
+/* ============================================================
+   AI SECURITY ANALYSIS
+============================================================ */
+
+function updateAnalysis() {
+
+    const events =
+        allEvents();
+
+
+    if (!events.length)
+        return;
+
+
+    const scores =
+        events.map(
+            x => number(x.anomaly_score)
+        );
+
+
+    const highestScore =
+        Math.max(...scores);
+
+
+    const anomalies =
+        events.filter(
+            x => x.status === "ANOMALY"
+        ).length;
+
+
+    const anomalyRate =
+        (
+            anomalies /
+            events.length *
+            100
+        ).toFixed(2);
+
+
+    const highRisk =
+        events.filter(
+            x => x.risk === "HIGH"
+        ).length;
+
+
+    const features = [
+        "duration",
+        "src_bytes",
+        "dst_bytes",
+        "packet_count",
+        "failed_connections"
+    ];
+
+
+    let strongestFeature =
+        "failed_connections";
+
+    let strongestDeviation =
+        -Infinity;
+
+
+    features.forEach(
+        feature => {
+
+            const values =
+                events.map(
+                    x => number(x[feature])
+                );
+
+
+            if (!values.length)
+                return;
+
+
+            const mean =
+                values.reduce(
+                    (a, b) => a + b,
+                    0
+                ) / values.length;
+
+
+            const max =
+                Math.max(...values);
+
+
+            const deviation =
+                mean !== 0
+                    ? Math.abs(
+                        (max - mean) /
+                        mean
+                    )
+                    : 0;
+
+
+            if (
+                deviation >
+                strongestDeviation
+            ) {
+
+                strongestDeviation =
+                    deviation;
+
+                strongestFeature =
+                    feature;
+
+            }
+
+        }
+    );
+
+
+    document.getElementById(
+        "analysisSummary"
+    ).innerHTML = `
+
+        <div class="analysis-grid">
+
+            <div class="analysis-item">
+
+                <div class="analysis-label">
+                    HIGHEST ANOMALY SCORE
+                </div>
+
+                <div class="analysis-value analysis-danger">
+                    ${highestScore.toFixed(2)}
+                </div>
+
+            </div>
+
+
+            <div class="analysis-item">
+
+                <div class="analysis-label">
+                    STRONGEST ANOMALY FEATURE
+                </div>
+
+                <div class="analysis-value analysis-warning">
+                    ${strongestFeature}
+                </div>
+
+            </div>
+
+
+            <div class="analysis-item">
+
+                <div class="analysis-label">
+                    DETECTION RATE
+                </div>
+
+                <div class="analysis-value analysis-safe">
+                    ${anomalyRate}%
+                </div>
+
+            </div>
+
+
+            <div class="analysis-item">
+
+                <div class="analysis-label">
+                    HIGH-RISK EVENTS
+                </div>
+
+                <div class="analysis-value analysis-danger">
+                    ${highRisk}
+                </div>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+/* ============================================================
+   SECURITY EVENTS TABLE
+============================================================ */
+
+function renderSecurityEvents(
+    anomalies
+) {
+
+    const table =
+        document.getElementById(
+            "alertsTable"
+        );
+
+
+    table.innerHTML = "";
+
+
+    anomalies
+        .slice(0, 15)
+        .forEach(
+            event => {
+
+                const row =
+                    document.createElement(
+                        "tr"
+                    );
+
+
+                const time =
+                    event.timestamp ||
+                    "--";
+
+
+                row.innerHTML = `
+
+                    <td>
+                        ${time}
+                    </td>
+
+                    <td>
+                        ${number(event.duration).toFixed(2)}
+                    </td>
+
+                    <td>
+                        ${formatNumber(event.packet_count)}
+                    </td>
+
+                    <td>
+                        ${formatNumber(event.src_bytes)}
+                    </td>
+
+                    <td>
+                        ${formatNumber(event.dst_bytes)}
+                    </td>
+
+                    <td>
+                        ${formatNumber(event.failed_connections)}
+                    </td>
+
+                    <td>
+                        ${number(event.anomaly_score).toFixed(2)}
+                    </td>
+
+                    <td>
+
+                        <span class="badge ${
+                            event.risk === "HIGH"
+                                ? "badge-high"
+                                : event.risk === "MEDIUM"
+                                    ? "badge-medium"
+                                    : "badge-low"
+                        }">
+
+                            ${event.risk}
+
+                        </span>
+
+                    </td>
+
+                `;
+
+
+                table.appendChild(row);
+
+            }
+        );
+
+}
+
+
+/* ============================================================
+   REAL-TIME ALERT
+============================================================ */
+
+function showAlert(event) {
+
+    const container =
+        document.getElementById(
+            "alertContainer"
+        );
+
+
+    const alert =
+        document.createElement(
+            "div"
+        );
+
+
+    alert.className =
+        "alert";
+
+
+    alert.innerHTML = `
+
+        <div class="alert-title">
+            🚨 HIGH-RISK NETWORK ANOMALY
+        </div>
+
+        <div class="alert-text">
+
+            Anomaly Score:
+            <strong>
+                ${number(event.anomaly_score).toFixed(2)}
+            </strong>
+
+            <br>
+
+            Failed Connections:
+            <strong>
+                ${formatNumber(event.failed_connections)}
+            </strong>
+
+            <br>
+
+            Packets:
+            <strong>
+                ${formatNumber(event.packet_count)}
+            </strong>
+
+        </div>
+
+    `;
+
+
+    container.appendChild(alert);
+
+
+    setTimeout(
+        () => alert.remove(),
+        7000
+    );
+
+
+    /* Browser notification */
+
+    if (
+        "Notification" in window &&
+        Notification.permission === "granted"
+    ) {
+
+        new Notification(
+            "NetGuard AI — High Risk Anomaly",
+            {
+                body:
+                    `Score: ${number(event.anomaly_score).toFixed(2)} | ` +
+                    `Failed connections: ${formatNumber(event.failed_connections)}`
+            }
+        );
+
+    }
+
+}
+
+
+/* ============================================================
+   LIVE TRAFFIC
+============================================================ */
+
+async function getLiveTraffic() {
+
+    try {
+
+        const response =
+            await fetch("/api/live");
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Live API request failed"
+            );
+
+        }
+
+
+        const event =
+            await response.json();
+
+
+        liveEvents.push(event);
+
+
+        /* Keep last 100 */
+
+        if (
+            liveEvents.length > 100
+        ) {
+
+            liveEvents.shift();
+
+        }
+
+
+        /* Update counters */
+
+        liveTrafficCount++;
+
+
+        if (
+            event.status === "ANOMALY"
+        ) {
+
+            liveAnomalyCount++;
+
+        }
+
+        else {
+
+            liveNormalCount++;
+
+        }
+
+
+        /* High risk alert */
+
+        if (
+            event.risk === "HIGH"
+        ) {
+
+            const eventId =
+                JSON.stringify(event);
+
+
+            if (
+                eventId !== lastAlertEvent
+            ) {
+
+                showAlert(event);
+
+                lastAlertEvent =
+                    eventId;
+
+            }
+
+        }
+
+
+        /* Update everything */
+
+        updateKPIs();
+
+        updateMetrics();
+
+        updateAnalysis();
+
+        drawTrafficChart();
+
+        drawRiskChart();
+
+        drawMetricsChart();
+
+        renderLiveFeed();
+
+
+        document.getElementById(
+            "lastUpdate"
+        ).textContent =
+            new Date().toLocaleTimeString();
+
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Live traffic error:",
+            error
+        );
+
+    }
+
+}
+
+
+/* ============================================================
+   LIVE EVENT FEED
+============================================================ */
+
+function renderLiveFeed() {
+
+    const feed =
+        document.getElementById(
+            "liveFeed"
+        );
+
+
+    feed.innerHTML = "";
+
+
+    [...liveEvents]
+        .reverse()
+        .slice(0, 30)
+        .forEach(
+            event => {
+
+                const item =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                item.className =
+                    "live-event";
+
+
+                const statusClass =
+                    event.status === "ANOMALY"
+                        ? "event-anomaly"
+                        : "event-normal";
+
+
+                const time =
+                    event.timestamp ||
+                    new Date().toLocaleTimeString();
+
+
+                item.innerHTML = `
+
+                    <div class="event-time">
+                        ${time}
+                    </div>
+
+                    <div class="${statusClass}">
+                        ${event.status}
+                    </div>
+
+                    <div class="event-score">
+                        Score:
+                        ${number(event.anomaly_score).toFixed(2)}
+                    </div>
+
+                    <div>
+                        ${formatNumber(event.packet_count)}
+                        packets
+                    </div>
+
+                    <div>
+
+                        <span class="badge ${
+                            event.risk === "HIGH"
+                                ? "badge-high"
+                                : event.risk === "MEDIUM"
+                                    ? "badge-medium"
+                                    : "badge-low"
+                        }">
+
+                            ${event.risk}
+
+                        </span>
+
+                    </div>
+
+                `;
+
+
+                feed.appendChild(item);
+
+            }
+        );
+
+}
+
+
+/* ============================================================
+   REQUEST NOTIFICATION PERMISSION
+============================================================ */
+
+function requestNotifications() {
+
+    if (
+        "Notification" in window &&
+        Notification.permission === "default"
+    ) {
+
+        Notification.requestPermission();
+
+    }
+
+}
+
+
+/* ============================================================
+   START
+============================================================ */
+
+loadDashboard();
+
+requestNotifications();
+
+
+/* Dashboard refresh */
+
+setInterval(
+    loadDashboard,
+    5000
+);
+
+
+/* Live event */
+
+setInterval(
+    getLiveTraffic,
+    10000
+);
+
+</script>
+
+</body>
+
+</html>
