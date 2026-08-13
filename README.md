@@ -1,52 +1,70 @@
-# NetGuard AI
+# 🛡️ NetGuard AI
 
-## Intelligent Network Anomaly Detection & Monitoring Platform
+### Intelligent Network Anomaly Detection & Monitoring Platform
 
-NetGuard AI is a network monitoring platform that analyzes network traffic and identifies abnormal behavior using statistical anomaly detection.
+NetGuard AI is a real-time network monitoring and anomaly detection platform designed to analyze network traffic, identify unusual behavior, calculate anomaly scores, classify security risks, and display the results through a live web dashboard.
 
-The system processes network traffic features, calculates an anomaly score, classifies traffic by risk level, and exposes the results through a FastAPI backend and interactive monitoring dashboard.
-
----
-
-## Features
-
-- Network traffic anomaly detection
-- Statistical anomaly scoring
-- Automated risk classification
-- FastAPI REST API
-- Interactive monitoring dashboard
-- Traffic analysis visualization
-- Risk distribution visualization
-- Security event table
-- Real-time API-driven dashboard
-- Synthetic network traffic generation for testing
+The system continuously processes network traffic, evaluates behavioral patterns, records detection results, and provides a visual overview of network activity and potential security events.
 
 ---
 
-## Architecture
+## 🚀 Features
+
+- 🔴 **Real-time network traffic monitoring**
+- 🤖 **AI-based anomaly detection**
+- 📊 **Live anomaly score visualization**
+- 🛡️ **Security risk classification**
+  - LOW
+  - MEDIUM
+  - HIGH
+- 📈 **Network traffic analysis**
+- 🚨 **Security event detection**
+- 🧠 **Anomaly feature analysis**
+- 🔄 **Automatic dashboard updates**
+- 📝 **Detection logging**
+- 🌐 **Interactive web dashboard**
+- 💻 **Local network traffic capture**
+
+The dashboard continuously refreshes its data and polls for new traffic events, allowing newly detected events to appear without manually refreshing the page.
+
+---
+
+## 🏗️ System Architecture
 
 ```text
-Network Traffic
-      │
-      ▼
-Traffic Feature Extraction
-      │
-      ▼
-Anomaly Detection Engine
-      │
-      ▼
-Robust Statistical Scoring
-      │
-      ├───────────────┐
-      ▼               ▼
- Normal Traffic    Anomalous Traffic
-                      │
-                      ▼
-                Risk Classification
-                LOW / MEDIUM / HIGH
-                      │
-                      ▼
-                 FastAPI Backend
-                      │
-                      ▼
-              Monitoring Dashboard
+                    ┌─────────────────────┐
+                    │   Network Traffic   │
+                    │       Source        │
+                    └──────────┬──────────┘
+                               │
+                               ▼
+                    ┌─────────────────────┐
+                    │   Packet Capture    │
+                    │   & Data Collection │
+                    └──────────┬──────────┘
+                               │
+                               ▼
+                    ┌─────────────────────┐
+                    │ Traffic Analysis &  │
+                    │ Feature Extraction  │
+                    └──────────┬──────────┘
+                               │
+                               ▼
+                    ┌─────────────────────┐
+                    │ Anomaly Detection   │
+                    │      Engine         │
+                    └──────────┬──────────┘
+                               │
+                 ┌─────────────┴─────────────┐
+                 ▼                           ▼
+        ┌─────────────────┐        ┌─────────────────┐
+        │ Detection Log   │        │ Risk Assessment │
+        │     (CSV)       │        │ LOW/MED/HIGH    │
+        └────────┬────────┘        └────────┬────────┘
+                 │                          │
+                 └────────────┬─────────────┘
+                              ▼
+                    ┌─────────────────────┐
+                    │   Web Dashboard     │
+                    │   Live Monitoring   │
+                    └─────────────────────┘
