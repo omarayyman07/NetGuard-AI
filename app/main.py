@@ -40,6 +40,9 @@ results = detect_anomalies(traffic)
 
 analysis = analyze_results(results)
 
+# Live records are scored against normal traffic only
+baseline = results[results["status"] == "NORMAL"]
+
 
 # ============================================================
 # HOME
@@ -170,7 +173,8 @@ def live_traffic():
 
     # Run the new traffic through NetGuard AI
     live_result = detect_live_record(
-        live_record
+        live_record,
+        baseline
     )
 
     # Convert values into JSON-compatible values
